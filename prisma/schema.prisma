@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+model User{
+  id Int @id @default(autoincrement())
+  email String @unique
+  name String?
+  password String @unique//if not unique it will throw error
+  boughtBooks Book[]//one->many relation as a buyer can have many books
+
+}
+
+model Book{
+  id Int @id @default(autoincrement())
+  title String @unique
+  author String
+  description String
+  Year Int?//optional
+  BoughtBy User @relation(fields: [boughtId], references: [id], onDelete: Cascade)//refered the id of the user
+  boughtId Int//this will be the id of the user who bought the book
+
+}
+
+
