@@ -55,6 +55,9 @@ web_modules/
 # Optional npm cache directory
 .npm
 
+# todo
+TODO.md
+
 # Optional eslint cache
 .eslintcache
 
@@ -142,5 +145,3 @@ dist
 .svelte-kit
 
 # End of https://www.toptal.com/developers/gitignore/api/node
-
-/src/generated/prisma
